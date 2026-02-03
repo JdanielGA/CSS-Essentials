@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Box Model CSS</h1>
+    
+    <!-- BOX MODEL VISUALISATION -->
+    <div class="box-model">
+        <div class="content">CONTENT</div>
+    </div>
+    
+    <!-- COMPARISON -->
+    <h2>Content-box vs Border-box</h2>
+    
+    <div class="content-box">Content-box (default) width = content</div>
+    
+    <div class="border-box">Border-box width = content + padding + border</div>
+    
+    <!-- MARGIN COLLAPSE -->
+    <h2>Margin Collapse</h2>
+    <div class="margin-box-1">Margin bottom: 30px</div>
+    <div class="margin-box-2">Margin top: 20px</div>
+    <p>Actual space: 30px (not 50px)</p>
+    
+    <!-- PADDING VS MARGIN -->
+    <h2>Padding vs Margin</h2>
+    <div class="only-padding">Only padding (inner space)</div>
+    <div class="only-margin">Only margin (outer space)</div>
+</body>
+</html>

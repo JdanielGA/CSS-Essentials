@@ -1,0 +1,39 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+}
+
+h2 {
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+
+.grid-item {
+    background-color: #b77beb;
+    color: #ffffff;
+    border: 2px solid #00d2d3;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.grid-fr-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 3fr 4fr;
+}
+
+.grid-gap-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}

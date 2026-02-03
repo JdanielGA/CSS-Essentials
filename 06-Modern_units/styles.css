@@ -1,0 +1,44 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    border: 2px solid black;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.box {
+    border: 1px solid red;
+    padding: 16px;
+    margin-bottom: 16px;
+    background-color: lightgray;
+}
+
+.box-px {
+    width: 300px;
+}
+
+.box-percent {
+    width: 50%;
+}
+
+.box-rem {
+    width: 15rem;
+}
+
+.box-em {
+    font-size: 20px;
+    width: 20em;
+}
+
+.box-vw {
+    width: 30vw;
+}
+
+.box-vh {
+    height: 20vh;
+    width: 100%;
+}

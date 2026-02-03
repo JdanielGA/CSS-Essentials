@@ -1,0 +1,112 @@
+* {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+}
+
+div {
+    display: inline-block;
+    width: 200px;
+    height: 200px;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Linear Gradient */
+.linear-simple {
+    background: linear-gradient(#ff7e5f, #feb47b);
+}
+
+.linear-right-left {
+    background: linear-gradient(to left, #43cea2, #185a9d);
+}
+
+.linear-left-right {
+    background: linear-gradient(to right, #ff512f, #dd2476);
+}
+
+.linear-angle {
+    background: linear-gradient(to top right,
+            #0e2653,
+            #5c93f1);
+}
+
+.linear-multiple {
+    background: linear-gradient(to right,
+            yellow,
+            red,
+            purple,
+            blue);
+}
+
+/* Radial Gradient */
+.radial-simple {
+    background: radial-gradient(circle, #ff1920, #fdd5ca);
+}
+
+.radial-circle {
+    background: radial-gradient(circle 60px at 80% 20%,
+            yellow 0%,
+            orange 50%,
+            skyblue 50%
+    );
+}
+
+.radial-ellipse {
+    background: radial-gradient(ellipse at center,
+            #43cea2,
+            #185a9d);
+}
+
+.radial-multiple {
+    background: radial-gradient(circle,
+            #ff9a9e,
+            #fad0c4,
+            #fad0c4,
+            #fbc2eb,
+            #a18cd1);
+}
+
+.radial-corner {
+    background: radial-gradient(circle at top left,
+            #ff6e51,
+            #ff0073);
+}
+
+/* Conic Gradient */
+.conic-simple {
+    background: conic-gradient(from 0deg,
+            #ff9a9e,
+            #fad0c4,
+            #fad0c4,
+            #fbc2eb,
+            #a18cd1);
+}
+
+.conic-rotate {
+    background: conic-gradient(from 90deg at center,
+            #43cea2,
+            #185a9d,
+            #43cea2);
+}
+
+.conic-angle {
+    background: conic-gradient(from 45deg at 50% 50%,
+            yellow,
+            orange,
+            red,
+            purple,
+            blue);
+}
+
+.conic-multiple {
+    background: conic-gradient(from 0deg at center,
+            red 0deg 90deg,
+            yellow 90deg 180deg,
+            green 180deg 270deg,
+            blue 270deg 360deg);
+}

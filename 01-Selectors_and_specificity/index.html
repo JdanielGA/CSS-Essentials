@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS: Selectors and Specificity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Selectors CSS</h1>
+
+    <!-- element -->
+    <p style="color: red" >element selector (p)</p>
+    <div>element selector (div)</div>
+    <p class="Example">Example</p>
+    <p class="Example" id="example-two">Example two</p>
+    <!-- class -->
+    <p class="red">class selector (.red)</p>
+    <p class="Big">class selector (.Big)</p>
+    <p class="red Big">Two class selectors (.red .Big)</p>
+
+    <!-- id -->
+    <p id="unique">id selector (#unique)</p>
+
+    <!-- Descendant -->
+    <div class="container">
+        <p>Direct child</p>
+        <div>
+            <p class="Example" id="example-three">Nested descendant class "example" id "example "three"</p>
+        </div>
+        <h3>Little Tittle</h3>
+    </div>
+
+    <!-- Pseudo Classes -->
+    <button>Hover me!</button>
+    <a class="red" href="#">Link</a>
+
+</body>
+
+</html>

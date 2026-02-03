@@ -1,0 +1,62 @@
+* {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 1rem;
+}
+
+:root {
+    --main-bg-color: #f0f0f0;
+    --primary-color: #6930aa;
+    --secondary-color: #36bbf0;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --font-color: #333333;
+    --border-radius: 10px;
+    --padding: 16px;
+    --space: 20px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+button {
+    padding: var(--padding);
+    border-radius: var(--border-radius);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+}
+
+.card {
+    background-color: var(--main-bg-color);
+    border-radius: var(--border-radius);
+    padding: var(--padding);
+    box-shadow: var(--shadow);
+    color: var(--font-color);
+    margin-bottom: var(--space);
+}
+
+.modified-card {
+    --main-bg-color: #ffffff;
+    --font-color: #000000;
+    --primary-color: #ff5733;
+}

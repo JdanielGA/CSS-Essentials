@@ -1,0 +1,33 @@
+* {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    box-sizing: border-box;
+}
+
+.flex-container {
+    display: flex;
+    background: #f0f0f0;
+    padding: 10px;
+    margin-bottom: 20px;
+    min-height: 100px;
+}
+
+.flex-item {
+    background: #4A90E2;
+    color: white;
+    padding: 20px;
+    margin: 5px;
+    text-align: center;
+}
+
+.direction-column {
+    flex-direction: column;
+}
+
+.justify-content-center {
+    justify-content: center;
+}
+
+.align-items-center {
+    align-items: center;
+}

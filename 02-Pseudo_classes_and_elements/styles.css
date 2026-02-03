@@ -1,0 +1,43 @@
+input:focus {
+    outline: 2px solid #a921c4;
+    background-color: #1bbbf0;
+}
+
+li:first-child {
+    font-weight: bold;
+    color: rgb(255, 27, 27);
+}
+
+li:last-child {
+    font-weight: bold;
+    font-style: italic;
+    color: darkred;
+}
+
+tr:nth-child(even) {
+    background-color: lightcoral;
+}
+
+tr:nth-child(odd) {
+    background-color: lightblue;
+}
+
+.quote {
+    font-size: 24px;
+    font-style: italic;
+    color: rgb(161, 31, 173);
+    position: relative;
+    padding: 0 10px;
+}
+
+.quote::after {
+    content: '"';
+    color: darkblue;
+    font-size: 24px;
+}
+
+.quote::before {
+    content: '"';
+    color: rgb(19, 124, 102);
+    font-size: 24px;
+}

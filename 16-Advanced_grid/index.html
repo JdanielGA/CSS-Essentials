@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS: Advanced Grid</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts Link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Courgette&family=Playwrite+US+Trad+Guides&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <h1>CSS: Advanced Grid</h1>
+
+    <!-- Grid Template Areas -->
+    <h2>Grid Template Areas</h2>
+    <div class="grid-areas-container">
+        <div class="header">Header</div>
+        <div class="sidebar">Sidebar</div>
+        <div class="content">Content</div>
+        <div class="footer">Footer</div>
+    </div>
+
+    <!-- Nested Grid -->
+    <h2>Nested Grid</h2>
+    <div class="nested-grid-container">
+        <div class="outer-item1">Outer 1</div>
+        <div class="outer-item2">
+            <div class="inner-grid">
+                <div class="inner-item">Inner 1</div>
+                <div class="inner-item">Inner 2</div>
+                <div class="inner-item">Inner 3</div>
+            </div>
+        </div>
+        <div class="outer-item3">Outer 3</div>
+    </div>
+
+    <!-- Grid Span -->
+    <h2>Grid Item Span</h2>
+    <div class="grid-span-container">
+        <div class="grid-item">1</div>
+        <div class="grid-item span-2-columns">2 (spans 2 columns)</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item span-2-rows">4 (spans 2 rows)</div>
+        <div class="grid-item">5</div>
+        <div class="grid-item span-2-rows">6</div>
+        <div class="grid-item">7</div>
+        <div class="grid-item">8</div>
+        <div class="grid-item">9</div>
+    </div>
+
+    <!-- Grid Lines -->
+    <h2>Grid Lines Positioning</h2>
+    <div class="grid-lines-container">
+        <div class="grid-item line-position-1">Item 1</div>
+        <div class="grid-item line-position-2">Item 2</div>
+        <div class="grid-item line-position-3">Item 3</div>
+        <div class="grid-item line-position-4">Item 4</div>
+        <div class="grid-item line-position-5">Item 5</div>
+        <div class="grid-item line-position-6">Item 6</div>
+        <div class="grid-item line-position-7">Item 7</div>
+        <div class="grid-item line-position-8">Item 8</div>
+        <div class="grid-item line-position-9">Item 9</div>
+    </div>
+
+</body>
+
+</html>

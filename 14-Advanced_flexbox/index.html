@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Playground - Herramienta Educativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>📦 Flexbox Playground</h1>
+            <p>Aprende CSS interactuando en tiempo real</p>
+        </div>
+        <button id="theme-toggle" class="btn-toggle" aria-label="Cambiar tema">🌙 / ☀️</button>
+    </header>
+
+    <div class="main-layout">
+        
+        <!-- Panel de Controles -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                
+                <!-- Sección 1: Contenedor -->
+                <section class="control-group">
+                    <h2>1. Contenedor Flex (Padre)</h2>
+                    
+                    <div class="input-wrapper">
+                        <label for="flex-direction">flex-direction (Dirección)</label>
+                        <select id="flex-direction" onchange="updateContainer()">
+                            <option value="row">row (Horizontal ⮕)</option>
+                            <option value="row-reverse">row-reverse (Horizontal ⬅)</option>
+                            <option value="column">column (Vertical ⬇)</option>
+                            <option value="column-reverse">column-reverse (Vertical ⬆)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="flex-wrap">flex-wrap (Salto de línea)</label>
+                        <select id="flex-wrap" onchange="updateContainer()">
+                            <option value="nowrap">nowrap (Sin salto)</option>
+                            <option value="wrap">wrap (Saltar si no cabe)</option>
+                            <option value="wrap-reverse">wrap-reverse (Salto invertido)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="justify-content">justify-content <small>(Eje Principal)</small></label>
+                        <select id="justify-content" onchange="updateContainer()">
+                            <option value="flex-start">flex-start (Inicio)</option>
+                            <option value="flex-end">flex-end (Final)</option>
+                            <option value="center">center (Centro)</option>
+                            <option value="space-between">space-between (Extremos)</option>
+                            <option value="space-around">space-around (Espacio alrededor)</option>
+                            <option value="space-evenly">space-evenly (Espacio igual)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="align-items">align-items <small>(Eje Cruzado)</small></label>
+                        <select id="align-items" onchange="updateContainer()">
+                            <option value="stretch">stretch (Estirar)</option>
+                            <option value="flex-start">flex-start (Inicio)</option>
+                            <option value="flex-end">flex-end (Final)</option>
+                            <option value="center">center (Centro)</option>
+                            <option value="baseline">baseline (Línea base texto)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="align-content">align-content <small>(Bloques Multilínea)</small></label>
+                        <select id="align-content" onchange="updateContainer()">
+                            <option value="normal">normal (Defecto)</option>
+                            <option value="flex-start">flex-start (Inicio)</option>
+                            <option value="flex-end">flex-end (Final)</option>
+                            <option value="center">center (Centro)</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="stretch">stretch (Estirar líneas)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="gap">gap: <span id="gap-val">10px</span></label>
+                        <input type="range" id="gap" min="0" max="50" value="10" oninput="updateContainer()">
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="addItem()">+ Agregar</button>
+                        <button class="btn btn-secondary" onclick="removeItem()">- Quitar</button>
+                    </div>
+                </section>
+
+                <!-- Sección 2: Items Individuales -->
+                <section class="control-group item-controls disabled" id="item-settings">
+                    <div class="header-with-status">
+                        <h2>2. Propiedades del Ítem</h2>
+                        <span id="selected-item-badge">Selecciona una caja</span>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="item-order">order (Orden visual)</label>
+                        <input type="number" id="item-order" value="0" oninput="updateItem()">
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="item-grow">flex-grow (Capacidad de crecer)</label>
+                        <input type="number" id="item-grow" min="0" value="0" oninput="updateItem()">
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="item-shrink">flex-shrink (Factor encogimiento)</label>
+                        <input type="number" id="item-shrink" min="0" value="1" oninput="updateItem()">
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="item-basis">flex-basis (Tamaño base)</label>
+                        <input type="text" id="item-basis" value="auto" onchange="updateItem()" placeholder="ej. 200px o auto">
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="item-align-self">align-self (Auto-alineación)</label>
+                        <select id="item-align-self" onchange="updateItem()">
+                            <option value="auto">auto</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="stretch">stretch</option>
+                        </select>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- Área de Visualización -->
+        <main class="preview-area">
+            
+            <!-- NUEVO: Panel de Explicación Dinámica -->
+            <div id="dynamic-explanation" class="info-panel">
+                <h3 id="exp-title">Resumen del Comportamiento</h3>
+                <p id="exp-text">Cargando explicación...</p>
+                <div id="item-exp-text" class="item-hint hidden"></div>
+            </div>
+
+            <div id="playground" class="flex-container">
+                <div class="flex-item" onclick="selectItem(this)">1</div>
+                <div class="flex-item" onclick="selectItem(this)">2</div>
+                <div class="flex-item" onclick="selectItem(this)">3</div>
+            </div>
+
+            <div class="code-panel">
+                <h3>CSS Generado</h3>
+                <pre><code id="css-output">...</code></pre>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let selectedItem = null;
+
+        // Diccionario de textos para explicación
+        const descriptions = {
+            direction: {
+                'row': 'horizontalmente (de izquierda a derecha)',
+                'row-reverse': 'horizontalmente (invertido)',
+                'column': 'verticalmente (de arriba a abajo)',
+                'column-reverse': 'verticalmente (de abajo a arriba)'
+            },
+            axis: {
+                'row': 'Horizontal ↔️',
+                'row-reverse': 'Horizontal ↔️',
+                'column': 'Vertical ↕️',
+                'column-reverse': 'Vertical ↕️'
+            }
+        };
+
+        function updateContainer() {
+            const container = document.getElementById('playground');
+            
+            // Obtener valores
+            const dir = document.getElementById('flex-direction').value;
+            const wrap = document.getElementById('flex-wrap').value;
+            const justify = document.getElementById('justify-content').value;
+            const align = document.getElementById('align-items').value;
+            const alignContent = document.getElementById('align-content').value;
+            const gap = document.getElementById('gap').value;
+
+            // Aplicar estilos
+            container.style.flexDirection = dir;
+            container.style.flexWrap = wrap;
+            container.style.justifyContent = justify;
+            container.style.alignItems = align;
+            container.style.alignContent = alignContent;
+            container.style.gap = gap + 'px';
+
+            document.getElementById('gap-val').innerText = gap + 'px';
+
+            // --- LÓGICA DE EXPLICACIÓN EN VIVO ---
+            const isRow = dir.includes('row');
+            const mainAxis = isRow ? 'Horizontal (X)' : 'Vertical (Y)';
+            const crossAxis = isRow ? 'Vertical (Y)' : 'Horizontal (X)';
+            
+            let explanation = `
+                <strong>1. Dirección (${dir}):</strong> Los ítems fluyen ${descriptions.direction[dir]}.<br>
+                <strong>2. Eje Principal (${mainAxis}):</strong> Controlado por <code>justify-content</code>. Los ítems están distribuidos con valor <b>"${justify}"</b>.<br>
+                <strong>3. Eje Cruzado (${crossAxis}):</strong> Controlado por <code>align-items</code>. Los ítems se comportan con <b>"${align}"</b>.
+            `;
+
+            if(wrap !== 'nowrap') {
+                explanation += `<br><strong>4. Multilínea:</strong> Como el wrap está activado, si faltara espacio, los ítems saltarían de línea.`;
+                if(alignContent !== 'normal' && alignContent !== 'stretch') {
+                     explanation += ` Las líneas se agrupan usando <code>align-content: ${alignContent}</code>.`;
+                }
+            } else {
+                 explanation += `<br><strong>4. Espacio:</strong> Los ítems intentarán apretarse en una sola línea (wrap desactivado).`;
+            }
+
+            document.getElementById('exp-text').innerHTML = explanation;
+            // -------------------------------------
+
+            updateCodeOutput();
+        }
+
+        function selectItem(element) {
+            if(selectedItem) selectedItem.classList.remove('active-item');
+            
+            selectedItem = element;
+            selectedItem.classList.add('active-item');
+
+            const panel = document.getElementById('item-settings');
+            panel.classList.remove('disabled');
+            document.getElementById('selected-item-badge').innerText = `Item ${element.innerText}`;
+            document.getElementById('selected-item-badge').classList.add('active');
+
+            // Cargar valores
+            document.getElementById('item-order').value = element.style.order || 0;
+            document.getElementById('item-grow').value = element.style.flexGrow || 0;
+            document.getElementById('item-shrink').value = element.style.flexShrink || 1;
+            document.getElementById('item-basis').value = element.style.flexBasis || 'auto';
+            document.getElementById('item-align-self').value = element.style.alignSelf || 'auto';
+
+            updateItemExplanation();
+            updateCodeOutput();
+        }
+
+        function updateItem() {
+            if(!selectedItem) return;
+
+            const order = document.getElementById('item-order').value;
+            const grow = document.getElementById('item-grow').value;
+            const shrink = document.getElementById('item-shrink').value;
+            const basis = document.getElementById('item-basis').value;
+            const self = document.getElementById('item-align-self').value;
+
+            selectedItem.style.order = order;
+            selectedItem.style.flexGrow = grow;
+            selectedItem.style.flexShrink = shrink;
+            selectedItem.style.flexBasis = basis;
+            selectedItem.style.alignSelf = self;
+
+            updateItemExplanation();
+            updateCodeOutput();
+        }
+
+        function updateItemExplanation() {
+            const expDiv = document.getElementById('item-exp-text');
+            expDiv.classList.remove('hidden');
+            
+            const grow = document.getElementById('item-grow').value;
+            const self = document.getElementById('item-align-self').value;
+            
+            let text = `<strong>Item ${selectedItem.innerText}:</strong> `;
+            
+            if (grow > 0) text += `Está programado para crecer y ocupar ${grow} parte(s) del espacio vacío. `;
+            else text += `No crecerá más allá de su tamaño base. `;
+            
+            if (self !== 'auto') text += `Se está rebelando contra el padre usando <code>align-self: ${self}</code>.`;
+
+            expDiv.innerHTML = text;
+        }
+
+        function addItem() {
+            const container = document.getElementById('playground');
+            const newCount = container.children.length + 1;
+            const div = document.createElement('div');
+            div.className = 'flex-item';
+            div.innerText = newCount;
+            div.onclick = function() { selectItem(this); };
+            div.style.animation = "popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+            container.appendChild(div);
+        }
+
+        function removeItem() {
+            const container = document.getElementById('playground');
+            if(container.lastElementChild) {
+                if(container.lastElementChild === selectedItem) {
+                    selectedItem = null;
+                    document.getElementById('item-settings').classList.add('disabled');
+                    document.getElementById('selected-item-badge').innerText = "Ninguno";
+                    document.getElementById('item-exp-text').classList.add('hidden');
+                }
+                container.removeChild(container.lastElementChild);
+            }
+        }
+
+        function updateCodeOutput() {
+            const dir = document.getElementById('flex-direction').value;
+            const wrap = document.getElementById('flex-wrap').value;
+            const justify = document.getElementById('justify-content').value;
+            const align = document.getElementById('align-items').value;
+            const alignContent = document.getElementById('align-content').value;
+            const gap = document.getElementById('gap').value;
+
+            let code = `.container {\n  display: flex;\n  flex-direction: ${dir};\n  flex-wrap: ${wrap};\n  justify-content: ${justify};\n  align-items: ${align};\n  gap: ${gap}px;`;
+            if(wrap !== 'nowrap') code += `\n  align-content: ${alignContent};`;
+            code += `\n}`;
+
+            if(selectedItem) {
+                code += `\n\n/* Item Seleccionado (${selectedItem.innerText}) */\n.item {\n  order: ${selectedItem.style.order || 0};\n  flex-grow: ${selectedItem.style.flexGrow || 0};\n  flex-shrink: ${selectedItem.style.flexShrink || 1};\n  flex-basis: ${selectedItem.style.flexBasis || 'auto'};\n  align-self: ${selectedItem.style.alignSelf || 'auto'};\n}`;
+            }
+            document.getElementById('css-output').innerText = code;
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const html = document.documentElement;
+            html.setAttribute('data-theme', html.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+        });
+
+        // Inicio
+        updateContainer();
+    </script>
+</body>
+</html>

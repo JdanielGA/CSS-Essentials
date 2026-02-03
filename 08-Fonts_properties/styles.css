@@ -1,0 +1,96 @@
+* {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+}
+
+/* Font Size */
+.normal-size {
+    font-size: 1rem;
+}
+.large-size {
+    font-size: 2rem;
+}
+.extra-large-size {
+    font-size: 3rem;
+}
+
+/* Font Weight */
+.light-weight {
+    font-weight: 300;
+}
+.normal-weight {
+    font-weight: 400;
+}
+.bold-weight {
+    font-weight: 700;
+}
+.extra-bold-weight {
+    font-weight: 900;
+}
+
+/* Line Height */
+.compact-line-height {
+    line-height: 1;
+}
+.normal-line-height {
+    line-height: 1.5;
+}
+.expanded-line-height {
+    line-height: 2;
+}
+
+/* Text Alignment */
+.left-aligned {
+    text-align: left;
+}
+.center-aligned {
+    text-align: center;
+}
+.right-aligned {
+    text-align: right;
+}
+.justified-aligned {
+    text-align: justify;
+}
+
+/* Text Transformation */
+.uppercase-text {
+    text-transform: uppercase;
+}
+.lowercase-text {
+    text-transform: lowercase;
+}
+.capitalize-text {
+    text-transform: capitalize;
+}
+
+/* Text Decoration */
+.underlined-text {
+    text-decoration: underline;
+}
+.overlined-text {
+    text-decoration: overline;
+}
+.line-through-text {
+    text-decoration: line-through;
+}
+.no-underline-text {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Text Ident */
+.indented-text {
+    text-indent: 50px;
+}
+
+/* Text Style */
+.normal-text {
+    font-style: normal;
+}
+.italic-text {
+    font-style: italic;
+}
+.oblique-text {
+    font-style: oblique;
+}

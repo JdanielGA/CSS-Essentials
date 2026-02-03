@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Master Playground</title>
+    <!-- Fuente Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos Phosphor (ligeros y modernos) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="layout">
+        <!-- HEADER -->
+        <header>
+            <div class="brand">
+                <i class="ph ph-grid-four"></i>
+                <h1>Grid Master</h1>
+            </div>
+            <div class="actions">
+                <button class="btn-preset" onclick="loadPreset('basic')">Básico 3x3</button>
+                <button class="btn-preset" onclick="loadPreset('holy-grail')">Holy Grail</button>
+                <button class="btn-preset" onclick="loadPreset('gallery')">Galería Responsive</button>
+            </div>
+        </header>
+
+        <!-- SIDEBAR CONTROLS -->
+        <aside class="sidebar">
+            
+            <!-- GRUPO 1: DEFINICIÓN DE LA CUADRÍCULA -->
+            <div class="control-group">
+                <h3>1. Definir Pistas (Tracks)</h3>
+                
+                <div class="input-wrapper">
+                    <label>grid-template-columns</label>
+                    <div class="input-row">
+                        <input type="text" id="g-columns" value="repeat(3, 1fr)" oninput="updateGrid()">
+                        <button class="btn-mini" onclick="setInput('g-columns', '1fr 2fr 1fr')">Asimétrico</button>
+                        <button class="btn-mini" onclick="setInput('g-columns', 'repeat(auto-fit, minmax(100px, 1fr))')">Responsive</button>
+                    </div>
+                    <small>Prueba: <code>100px 100px</code>, <code>1fr 1fr</code>, <code>repeat(3, 1fr)</code></small>
+                </div>
+
+                <div class="input-wrapper">
+                    <label>grid-template-rows</label>
+                    <div class="input-row">
+                        <input type="text" id="g-rows" value="100px 100px" oninput="updateGrid()">
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <label>gap (Espaciado)</label>
+                    <input type="range" id="g-gap" min="0" max="50" value="10" oninput="updateGrid()">
+                    <span id="gap-val" class="val-display">10px</span>
+                </div>
+            </div>
+
+            <!-- GRUPO 2: ALINEACIÓN Y FLUJO -->
+            <div class="control-group">
+                <h3>2. Alineación y Flujo</h3>
+                
+                <div class="grid-2-col">
+                    <div class="input-wrapper">
+                        <label>justify-items (X)</label>
+                        <select id="justify-items" onchange="updateGrid()">
+                            <option value="stretch">stretch</option>
+                            <option value="start">start</option>
+                            <option value="end">end</option>
+                            <option value="center">center</option>
+                        </select>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>align-items (Y)</label>
+                        <select id="align-items" onchange="updateGrid()">
+                            <option value="stretch">stretch</option>
+                            <option value="start">start</option>
+                            <option value="end">end</option>
+                            <option value="center">center</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2-col">
+                    <div class="input-wrapper">
+                        <label>justify-content (Grid X)</label>
+                        <select id="justify-content" onchange="updateGrid()">
+                            <option value="start">start</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-evenly">space-evenly</option>
+                        </select>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>align-content (Grid Y)</label>
+                        <select id="align-content" onchange="updateGrid()">
+                            <option value="start">start</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <label>grid-auto-flow (Algoritmo)</label>
+                    <select id="auto-flow" onchange="updateGrid()">
+                        <option value="row">row (Fila primero)</option>
+                        <option value="column">column (Columna primero)</option>
+                        <option value="row dense">row dense (Rellenar huecos)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- GRUPO 3: ÍTEMS INDIVIDUALES -->
+            <div class="control-group item-group disabled" id="item-controls">
+                <div class="item-header">
+                    <h3>3. Editar Ítem Seleccionado</h3>
+                    <span id="selected-badge" class="badge">Ninguno</span>
+                </div>
+                
+                <p class="hint">Haz clic en un cuadrado numerado para activar esto.</p>
+
+                <div class="grid-2-col">
+                    <div class="input-wrapper">
+                        <label>Column Start / End</label>
+                        <div class="slash-input">
+                            <input type="text" id="i-col-start" placeholder="1" oninput="updateItem()">
+                            <span>/</span>
+                            <input type="text" id="i-col-end" placeholder="3" oninput="updateItem()">
+                        </div>
+                        <small>Usa <code>span 2</code> o <code>-1</code></small>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Row Start / End</label>
+                        <div class="slash-input">
+                            <input type="text" id="i-row-start" placeholder="auto" oninput="updateItem()">
+                            <span>/</span>
+                            <input type="text" id="i-row-end" placeholder="auto" oninput="updateItem()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <label>Z-Index (Capas)</label>
+                    <input type="number" id="i-zindex" value="0" oninput="updateItem()">
+                </div>
+                
+                <div class="input-wrapper">
+                    <label>Align Self</label>
+                    <select id="i-align-self" onchange="updateItem()">
+                        <option value="auto">auto</option>
+                        <option value="start">start</option>
+                        <option value="center">center</option>
+                        <option value="end">end</option>
+                        <option value="stretch">stretch</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Acciones</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="addGridItem()">+ Ítem</button>
+                    <button class="btn btn-danger" onclick="removeGridItem()">- Ítem</button>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN AREA -->
+        <main class="main-content">
+            
+            <!-- PANEL DE EXPLICACIÓN -->
+            <div class="info-panel">
+                <h4><i class="ph ph-info"></i> ¿Qué está pasando?</h4>
+                <p id="explanation-text">Cargando...</p>
+            </div>
+
+            <!-- PLAYGROUND -->
+            <div class="playground-wrapper">
+                <!-- Capa de líneas guía (opcional para visualización avanzada) -->
+                <div class="grid-container" id="grid-container">
+                    <div class="grid-item" onclick="selectItem(this)">1</div>
+                    <div class="grid-item" onclick="selectItem(this)">2</div>
+                    <div class="grid-item" onclick="selectItem(this)">3</div>
+                    <div class="grid-item" onclick="selectItem(this)">4</div>
+                    <div class="grid-item" onclick="selectItem(this)">5</div>
+                    <div class="grid-item" onclick="selectItem(this)">6</div>
+                </div>
+            </div>
+
+            <!-- CÓDIGO GENERADO -->
+            <div class="code-block">
+                <div class="code-header">CSS Generado</div>
+                <pre><code id="css-output"></code></pre>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

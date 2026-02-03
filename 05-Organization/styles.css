@@ -1,0 +1,49 @@
+.card {
+    border: 2px solid #333;
+    padding: 20px;
+    margin: 20px;
+    max-width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-color: #f9f9f9;
+}
+
+.card__title {
+    color: #333;
+    margin-bottom: 50px;
+}
+
+.card__price {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #27ae60;
+}
+
+.card__button {
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 5px
+}
+
+.card__badge {
+    background-color: red;
+    color: white;
+    padding: 3px 8px;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.card--featured {
+    border-color: #e67e22;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card__button--disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
